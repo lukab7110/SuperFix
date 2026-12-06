@@ -2,34 +2,43 @@ package main
 
 import (
 	"fmt"
+	"bufio"
 	"strings"
+	"os"
 )
 
 // ── Main ────────────────────────────────────
 func main() {
+	reader := bufio.NewReader(os.Stdin)
+
 	fmt.Println("Welcome to SuperFix!")
 
-loop:
 	for {
 		fmt.Println("Would you like to proceed? [y/n]")
 
-		var answer string
-		if _, err := fmt.Scan(&answer); err != nil {
+		input, err := reader.ReadString('\n')
+		if err != nil {
 			fmt.Println("Error reading input:", err)
 			return
 		}
 
-		switch strings.ToLower(answer) {
+		switch strings.ToLower(strings.TrimSpace(input)) {
 		case "y":
 			fmt.Println("Initialising SuperFix...")
-			break loop
+			runSuperFix()
+			return
 
 		case "n":
 			fmt.Println("Press 'Enter' to exit...")
-			break loop
+			reader.ReadString('\n')
+			return
 
 		default:
 			fmt.Println("Input invalid.")
 		}
 	}
+}
+
+func runSuperFix() {
+
 }
